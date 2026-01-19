@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
+    <style>
+      dialog::backdrop {
+        background-color: rgba(0, 0, 0, 0.0);
+        backdrop-filter: blur(4px);
+      }
+
+      li:hover {
+        cursor: pointer;
+        color: #1111FF;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <div class="row gap-3">
+        <div class="col p-2 bg-secondary">
+          <h3>options</h3>
+          <form>
+            <label>country</label>
+            <select id="boxA" hx-get="/countries" hx-trigger="load">
+            </select>
+          </form>
+          <button id="add">add</button>
+        </div>
+        <div class="col p-2 bg-secondary">
+          <h3>Scoped Roles</h3>
+          <div class="container" hx-get="/state" hx-trigger="load" hx-target="#results" hx-swap="innerhtml">
+            <form>
+              <div id="results">
+              </div>
+              <button hx-post="/update">submit</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="row gap-3">
+      <div class="p-3 col bg-secondary">
+        <div id="users" hx-get="/users" hx-swap="innerhtml" hx-trigger="load"></div>
+      </div>
+      <div class="p-3 col bg-secondary">
+        <button onclick="document.querySelector('dialog').showModal()">show modal</button>
+      </div>
+    </main>
+    <dialog id="user-dialog">
+      <p>Greetings, one and all!</p>
+      <form method="dialog">
+        <button>OK</button>
+      </form>
+    </dialog>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
+<script>
+  const addBtn = document.getElementById("add");
+  const boxA = document.getElementById("boxA");
+  const results = document.getElementById("results");
+
+  addBtn.addEventListener("click", () => {
+      const selectedValue = boxA.value;
+      const selectedText = boxA.options[boxA.selectedIndex].text;
+
+      const i = document.createElement("input");
+      i.name = "country[]";
+      i.value = selectedValue;
+      i.text = selectedText;
+      i.readOnly = true;
+      results.appendChild(i);
+    });
+</script>
